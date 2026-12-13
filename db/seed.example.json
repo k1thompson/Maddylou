@@ -1,0 +1,20 @@
+{
+  "teams": [
+    { "id": "slice-40", "name": "3.5 Slice Girls 40+", "league": "USTA PNW Adult 40+" },
+    { "id": "slice-18", "name": "3.5 Slice Girls 18+", "league": "USTA PNW Adult 18+" }
+  ],
+  "players": [
+    { "name": "Example Captain", "email": "captain@example.com", "role": "captain", "ntrp_rating": "3.5 C", "dynamic_rating": 3.42, "teams": ["slice-40", "slice-18"], "venmo": "@example-captain" },
+    { "name": "Example Player", "email": "player@example.com", "role": "player", "ntrp_rating": "3.5 C", "dynamic_rating": 3.20, "teams": ["slice-40"] },
+    { "name": "Example Coach", "email": "coach@example.com", "role": "coach", "teams": ["slice-40", "slice-18"] }
+  ],
+  "sessions": [
+    { "team": "slice-40", "club": "eastside", "start": "2026-12-13T07:30", "end": "2026-12-13T09:30", "courts": ["1", "2"], "cost": 112 },
+    { "team": "slice-40", "club": "gorin_tukwila", "start": "2026-12-16T17:30", "end": "2026-12-16T19:30", "courts": [], "cost": 56 },
+    { "team": "slice-40", "club": "eastside", "start": "2026-12-20T07:30", "end": "2026-12-20T09:30", "courts": ["1", "2"], "cost": 112 },
+    { "team": "slice-40", "club": "gorin_tukwila", "start": "2026-12-23T17:30", "end": "2026-12-23T19:30", "courts": [], "cost": 56 },
+    { "team": "slice-40", "club": "gorin_tukwila", "start": "2026-12-30T17:30", "end": "2026-12-30T19:30", "courts": [], "cost": 56 },
+    { "team": "slice-40", "club": "eastside", "start": "2027-01-03T07:30", "end": "2027-01-03T09:30", "courts": ["1", "2"], "cost": 112, "notes": "Winter 2027 kickoff" },
+    { "team": "slice-18", "club": "uw_nordstrom", "start": "2026-12-12T10:00", "end": "2026-12-12T12:00", "courts": [], "cost": 80, "type": "Scrimmage" }
+  ]
+}
