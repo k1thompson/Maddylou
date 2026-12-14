@@ -4,7 +4,12 @@
 # Run `setup` once, then `app` / `sniper` on each release. Idempotent where gcloud allows it.
 set -euo pipefail
 
-PROJECT_ID="${PROJECT_ID:?set PROJECT_ID}"
+PROJECT_ID="${PROJECT_ID:?set PROJECT_ID (project ID or number)}"
+# Accept a project number too: service-account emails and image paths need the ID.
+if [[ "$PROJECT_ID" =~ ^[0-9]+$ ]]; then
+  PROJECT_ID="$(gcloud projects describe "$PROJECT_ID" --format='value(projectId)')"
+  echo "Using project ID: $PROJECT_ID"
+fi
 REGION="${REGION:-us-west1}"                       # The Dalles, OR: close to Seattle
 SQL_INSTANCE="${SQL_INSTANCE:-letplay-db}"
 REPO="${REPO:-letplay}"
@@ -91,6 +96,19 @@ migrate() {
     --set-secrets DATABASE_URL=database-url:latest --command npx --args tsx,scripts/migrate.ts --execute-now --wait
 }
 
+# Load clubs, teams, players and sessions into Cloud SQL from this machine (Cloud Shell works).
+# Uses db/seed.local.json if present, else the example file.
+seed() {
+  local url port=5439 pid
+  url="$(g secrets versions access latest --secret database-url)"
+  url="${url%%\?*}"; url="${url/@localhost/@127.0.0.1:$port}"
+  cloud-sql-proxy --gcloud-auth --port "$port" "$SQL_CONN" >/dev/null 2>&1 & pid=$!
+  trap 'kill $pid 2>/dev/null' RETURN
+  sleep 4
+  [[ -d node_modules ]] || npm ci
+  DATABASE_URL="$url" npm run db:seed
+}
+
 # Clubs the sniper runs for. Add one here once its adapter exists and its window is verified.
 SNIPER_CLUBS=(aytc boeing)
 
@@ -121,7 +139,7 @@ schedule() {
 }
 
 case "${1:-}" in
-  setup) setup ;; club-secret) club_secret "${2:-}" ;; app) app ;; migrate) migrate ;;
+  setup) setup ;; club-secret) club_secret "${2:-}" ;; app) app ;; migrate) migrate ;; seed) seed ;;
   sniper) sniper ;; schedule) schedule ;;
-  *) echo "usage: $0 setup|club-secret <club>|app|migrate|sniper|schedule"; exit 1 ;;
+  *) echo "usage: $0 setup|club-secret <club>|app|migrate|seed|sniper|schedule"; exit 1 ;;
 esac

@@ -46,10 +46,11 @@ gitignored so players' emails and phone numbers never land in the repo.
 ## Deploy to GCP
 
 ```bash
-export PROJECT_ID=your-project
+export PROJECT_ID=your-project           # ID or number
 ./infra/gcp/deploy.sh setup                 # APIs, Artifact Registry, Cloud SQL, secrets, service accounts
 ./infra/gcp/deploy.sh app                   # build + deploy web/API to Cloud Run
 ./infra/gcp/deploy.sh migrate               # run DB migrations as a Cloud Run Job
+./infra/gcp/deploy.sh seed                  # load clubs/teams/roster (db/seed.local.json) via Cloud SQL proxy
 ./infra/gcp/deploy.sh club-secret aytc      # store a club login in Secret Manager (prompted)
 ./infra/gcp/deploy.sh sniper                # deploy sniper jobs (dry run unless SNIPER_DRY_RUN=false)
 ./infra/gcp/deploy.sh schedule              # Cloud Scheduler triggers, Pacific time
