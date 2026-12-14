@@ -1,0 +1,22 @@
+{
+  "name": "letplay",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/core", "apps/api", "apps/web", "workers/sniper"],
+  "scripts": {
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web && npm run build -w apps/api",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/core && tsc -p apps/api --noEmit && tsc -p apps/web --noEmit && tsc -p workers/sniper --noEmit",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "sniper": "npm run start -w workers/sniper"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.0"
+  }
+}

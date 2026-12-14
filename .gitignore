@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+# Real roster (names, emails, phones) stays out of git
+db/seed.local.json
+playwright-report/
+test-results/
+*.png
