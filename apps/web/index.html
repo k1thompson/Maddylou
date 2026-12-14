@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LetPlay</title>
+    <meta name="claude:search" content="A tennis team app for scheduling practices. Players see the next practice, RSVP in or out, see who is coming and the court cost each, browse the roster, queue court booking requests and review booking confirmation emails. Hard-court blue header with court lines and optic-yellow accents, like a team scheduling or sports club app." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700&display=swap" />
+    <script>
+      new MutationObserver(() => { for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; } }).observe(document, { childList: true, subtree: true });
+    </script>
   </head>
   <body>
     <div id="root"></div>

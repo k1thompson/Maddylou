@@ -16,7 +16,7 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export const api = {
+const realApi = {
   teams: () => req<Team[]>('/api/teams'),
   players: (team: string) => req<Player[]>(`/api/teams/${team}/players`),
   sessions: (team: string) => req<Session[]>(`/api/teams/${team}/sessions`),
@@ -27,3 +27,8 @@ export const api = {
     req<BookingRequest>('/api/booking-requests', { method: 'POST', body: JSON.stringify(b) }),
   inbound: () => req<InboundEmailRow[]>('/api/inbound-emails'),
 };
+
+import { mockApi } from './mockApi';
+export const isDemo = import.meta.env.VITE_DEMO === 'true';
+export const api: typeof realApi = isDemo ? mockApi : realApi;
+export const resetDemo = () => mockApi.reset();

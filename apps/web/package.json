@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:demo": "VITE_DEMO=true vite",
+    "build:demo": "VITE_DEMO=true vite build --base ./ --outDir dist-demo"
   },
   "dependencies": {
     "@letplay/core": "*",

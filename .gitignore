@@ -8,3 +8,4 @@ db/seed.local.json
 playwright-report/
 test-results/
 *.png
+dist-demo/
